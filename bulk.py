@@ -35,7 +35,7 @@ display(df)
 
 
 config = configparser.ConfigParser()
-config.read('acess.ini')
+config.read('acess.local.ini')
 es = Elasticsearch(
     cloud_id=config['ELASTIC']['cloud_id'],
     basic_auth=(config['ELASTIC']['user'], config['ELASTIC']['password']),
