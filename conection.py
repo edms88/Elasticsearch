@@ -10,12 +10,12 @@ from elasticsearch.helpers import streaming_bulk
 
 
 
-# Lê as configurações do arquivo acess.ini
+# Lê as configurações do arquivo acess.local.ini
 config = configparser.ConfigParser()
-config.read('acess.ini')
+config.read('acess.local.ini')
 
 config = configparser.ConfigParser()
-config.read('acess.ini')
+config.read('acess.local.ini')
 
 es = Elasticsearch(
     cloud_id=config['ELASTIC']['cloud_id'],
