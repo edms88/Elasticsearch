@@ -1,89 +1,27 @@
-<<<<<<< HEAD
-NYC Restaurants Elasticsearch Indexer
-This Python script downloads a public dataset of New York City restaurants and indexes it into Elasticsearch. The dataset includes information about the name, borough, cuisine, grade, and location of each restaurant.
+# Elasticsearch Data Indexing | Python
 
-Prerequisites
-Python 3.x
-Elasticsearch cluster (update the client configuration in the script)
-Setup
-Clone the repository:
+Projeto de estudo para processamento de datasets e indexação de documentos em Elasticsearch.
 
-bash
-Copy code
-git clone https://github.com/seu-username/seu-repositorio.git
-Install the required packages:
+## Objetivo
 
-bash
-Copy code
-pip install -r requirements.txt
-Usage
-Run the script:
+Explorar leitura de arquivos tabulares, mapeamento de índices e ingestão de documentos em lote. O repositório reúne experimentos independentes, e não um pipeline de produção validado.
 
-bash
-Copy code
-python script.py
-Follow the prompts to download the dataset, create an Elasticsearch index, and index the documents.
+## Arquivos
 
-Configuration
-Update the Elasticsearch client configuration in the main() function to point to your Elasticsearch cluster.
+| Arquivo | Objetivo |
+| --- | --- |
+| `dataset_csv.py` | Preparação de dados tabulares |
+| `create_index.py` | Experimentos de criação de índice |
+| `bulk.py` | Experimentos de processamento e indexação em lote |
+| `conection.py` | Teste da conexão Elasticsearch |
+| `acess.ini` | Exemplo de configuração sem credenciais |
 
-python
-Copy code
-client = Elasticsearch(
-    # Add your cluster configuration here!
-)
-Dataset Source
-The script uses the NYC Restaurants dataset from the City of New York's open data platform.
+## Configuração local
 
-Elasticsearch Index Mapping
-The script creates an index named "nyc-restaurants" with the following mapping:
+Crie uma cópia de `acess.ini` chamada `acess.local.ini`, preencha os campos com credenciais próprias e mantenha o arquivo exclusivamente local. Ele está incluído no `.gitignore`.
 
-name: Text field
-borough: Keyword field
-cuisine: Keyword field
-grade: Keyword field
-location: Geo-point field
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
-=======
-# NYC Restaurants Elasticsearch Indexer
+Não execute a indexação em um cluster de produção. Utilize um ambiente de testes e datasets públicos ou sintéticos. Se uma credencial foi registrada anteriormente no Git, revogue-a antes de reutilizar este projeto.
 
-Este é um script em Python que indexa dados de restaurantes da cidade de Nova York em um cluster Elasticsearch. O script realiza o download de um conjunto de dados público sobre restaurantes da cidade de Nova York, processa os dados e os indexa em um índice no Elasticsearch.
+## Estado
 
-## Requisitos
-
-- Python 3.x
-- Bibliotecas Python: `csv`, `urllib3`, `elasticsearch`, `tqdm`
-
-## Como Usar
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/seuusuario/seuprojeto.git
-   cd seuprojeto
-
-
-2. instale as dependências
-
-   ```bash
-   git pip install -r requirements.txt
-
-
-##  Entendendo o Código
-O script consiste em várias funções que realizam as seguintes tarefas:
-
-### download_dataset():
-  Baixa o conjunto de dados público se ainda não estiver localmente disponível e retorna o número de linhas no arquivo CSV.
-  create_index(client): Cria um índice no Elasticsearch se ainda não existir.
-
-### generate_actions():
-  Lê o arquivo CSV usando csv.DictReader() e, para cada linha, gera um documento que será indexado no Elasticsearch.
-
-### main():
-  Coordena as chamadas às funções anteriores para realizar o processo de download e indexação.
- Certifique-se de substituir a configuração do cliente Elasticsearch no bloco main() com as configurações específicas do seu cluster.
-
-# Contribuindo
-Sinta-se à vontade para abrir problemas, enviar solicitações de recebimento ou contribuir com melhorias para este projeto.
->>>>>>> c35a3593c9302f513b0b3638413e10ab4bb024cf
+Repositório de estudos históricos. Os scripts devem ser revisados e testados com uma versão compatível do cliente Elasticsearch antes de uso. A atualização deste README não representa uma homologação da execução.
